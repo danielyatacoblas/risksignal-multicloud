@@ -1,0 +1,21 @@
+{
+  "model_version": "logistic-5729f87c34fc",
+  "features": [
+    "distance_km",
+    "carrier_delay_rate",
+    "weather_risk"
+  ],
+  "bias": -6.48395,
+  "weights": {
+    "distance_km": 4.934089,
+    "carrier_delay_rate": 5.79097,
+    "weather_risk": 7.309075
+  },
+  "economic_threshold": 0.2,
+  "costs": {
+    "false_positive": 80.0,
+    "false_negative": 320.0
+  },
+  "brier_score_training_demo": 0.0012,
+  "limitations": "Synthetic in-sample demo; production requires temporal holdout and calibration monitoring."
+}

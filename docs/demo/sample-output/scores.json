@@ -1,0 +1,146 @@
+[
+  {
+    "shipment_id": "ship-low-1",
+    "delay_probability": 0.0035,
+    "alert": false,
+    "top_reason": "distance_km",
+    "contributions": {
+      "distance_km": 0.3947,
+      "carrier_delay_rate": 0.2895,
+      "weather_risk": 0.1462
+    },
+    "actual": 0
+  },
+  {
+    "shipment_id": "ship-low-2",
+    "delay_probability": 0.0058,
+    "alert": false,
+    "top_reason": "distance_km",
+    "contributions": {
+      "distance_km": 0.5921,
+      "carrier_delay_rate": 0.4633,
+      "weather_risk": 0.2924
+    },
+    "actual": 0
+  },
+  {
+    "shipment_id": "ship-low-3",
+    "delay_probability": 0.013,
+    "alert": false,
+    "top_reason": "distance_km",
+    "contributions": {
+      "distance_km": 0.9868,
+      "carrier_delay_rate": 0.5791,
+      "weather_risk": 0.5847
+    },
+    "actual": 0
+  },
+  {
+    "shipment_id": "ship-low-4",
+    "delay_probability": 0.0224,
+    "alert": false,
+    "top_reason": "distance_km",
+    "contributions": {
+      "distance_km": 1.2829,
+      "carrier_delay_rate": 0.6949,
+      "weather_risk": 0.7309
+    },
+    "actual": 0
+  },
+  {
+    "shipment_id": "ship-low-5",
+    "delay_probability": 0.037,
+    "alert": false,
+    "top_reason": "distance_km",
+    "contributions": {
+      "distance_km": 1.4802,
+      "carrier_delay_rate": 0.8686,
+      "weather_risk": 0.8771
+    },
+    "actual": 0
+  },
+  {
+    "shipment_id": "ship-low-6",
+    "delay_probability": 0.068,
+    "alert": false,
+    "top_reason": "distance_km",
+    "contributions": {
+      "distance_km": 1.7269,
+      "carrier_delay_rate": 1.0424,
+      "weather_risk": 1.0964
+    },
+    "actual": 0
+  },
+  {
+    "shipment_id": "ship-high-1",
+    "delay_probability": 0.9999,
+    "alert": true,
+    "top_reason": "weather_risk",
+    "contributions": {
+      "distance_km": 4.6874,
+      "carrier_delay_rate": 4.3432,
+      "weather_risk": 6.5782
+    },
+    "actual": 1
+  },
+  {
+    "shipment_id": "ship-high-2",
+    "delay_probability": 0.9994,
+    "alert": true,
+    "top_reason": "weather_risk",
+    "contributions": {
+      "distance_km": 4.194,
+      "carrier_delay_rate": 3.9379,
+      "weather_risk": 5.8473
+    },
+    "actual": 1
+  },
+  {
+    "shipment_id": "ship-high-3",
+    "delay_probability": 0.998,
+    "alert": true,
+    "top_reason": "weather_risk",
+    "contributions": {
+      "distance_km": 3.8486,
+      "carrier_delay_rate": 3.5904,
+      "weather_risk": 5.2625
+    },
+    "actual": 1
+  },
+  {
+    "shipment_id": "ship-high-4",
+    "delay_probability": 0.9944,
+    "alert": true,
+    "top_reason": "weather_risk",
+    "contributions": {
+      "distance_km": 3.5525,
+      "carrier_delay_rate": 3.3588,
+      "weather_risk": 4.7509
+    },
+    "actual": 1
+  },
+  {
+    "shipment_id": "ship-high-5",
+    "delay_probability": 0.976,
+    "alert": true,
+    "top_reason": "weather_risk",
+    "contributions": {
+      "distance_km": 3.1578,
+      "carrier_delay_rate": 3.0113,
+      "weather_risk": 4.02
+    },
+    "actual": 1
+  },
+  {
+    "shipment_id": "ship-high-6",
+    "delay_probability": 0.9163,
+    "alert": true,
+    "top_reason": "weather_risk",
+    "contributions": {
+      "distance_km": 2.7631,
+      "carrier_delay_rate": 2.6059,
+      "weather_risk": 3.5084
+    },
+    "actual": 1
+  }
+]
