@@ -1,16 +1,53 @@
 flowchart LR
-    N0["Histórico de envíos"]
-    N1["Features"]
-    N2["Entrenar"]
-    N3["Calibrar"]
-    N4["Elegir umbral"]
-    N5["Explicar"]
-    N6["Riesgo accionable"]
-    N0 --> N1
-    N1 --> N2
-    N2 --> N3
-    N3 --> N4
-    N4 --> N5
-    N5 --> N6
-    classDef title fill:#0f172a,color:#f8fafc,stroke:#38bdf8
-    class N0 title
+  subgraph actors["Actores y fuentes"]
+    direction TB
+    actor(["Envíos · clima · carriers<br/>sistema externo"])
+  end
+  subgraph ingestion["Ingesta, identidad y secretos"]
+    direction TB
+    in_port["Inbound Port<br/>HTTP · schedule · stream"]
+    identity["Identity / config port<br/>OIDC · secrets · tenant"]
+  end
+  subgraph pipeline["Orquestación y procesamiento"]
+    direction TB
+    queue_port{{"Queue / workflow port<br/>publish · retry · idempotency"}}
+    usecase["Feature pipeline<br/>ruta · carrier · clima · leakage-safe<br/>dominio sin SDK cloud"]
+    policy["Train + calibrate<br/>probabilidad · umbral económico<br/>quality · safety · budget"]
+    failure_port>"Failure / review port<br/>Fallback / review<br/>OOD · drift · baja confianza"]
+  end
+  subgraph data["Datos, modelos y gobierno"]
+    direction TB
+    object_port[("Object/Data Port<br/>Feature store<br/>offline/online · freshness")]
+    metadata_port[("Metadata/Registry Port<br/>Model registry<br/>calibración · explainability")]
+    lineage[("Run manifest<br/>hash · version · cost · lineage")]
+  end
+  subgraph serving["Exposición"]
+    direction TB
+    serve_port["Serving Port<br/>Risk API<br/>score + razones + acción"]
+  end
+  subgraph operations["Consumo y operaciones"]
+    direction TB
+    consumer(["Control tower logística<br/>adapter web / BI / social"])
+    telemetry["Telemetry Port<br/>traces · metrics · alerts"]
+  end
+  actor -->|"HTTP / trigger"| in_port
+  in_port -->|"Command / Event"| queue_port
+  queue_port -->|"consume"| usecase
+  usecase -->|"domain result"| policy
+  usecase -->|"raw / artifact"| object_port
+  policy -->|"approved"| metadata_port
+  metadata_port -->|"register"| lineage
+  lineage -->|"stable contract"| serve_port
+  serve_port -->|"API / asset"| consumer
+  policy -.->|"reject / review"| failure_port
+  identity -.->|"identity + config"| in_port
+  usecase -.->|"OpenTelemetry"| telemetry
+  serve_port -.->|"SLO"| telemetry
+  classDef implemented fill:#dcfce7,stroke:#15803d,color:#052e16,stroke-width:2px
+  classDef planned fill:#fef3c7,stroke:#b45309,color:#451a03,stroke-width:2px
+  classDef external fill:#f1f5f9,stroke:#475569,color:#0f172a,stroke-width:2px
+  classDef local fill:#dbeafe,stroke:#1d4ed8,color:#172554,stroke-width:2px
+  classDef failure fill:#fee2e2,stroke:#b91c1c,color:#450a0a,stroke-width:2px
+  class actor,consumer external
+  class in_port,identity,queue_port,usecase,policy,failure_port,object_port,metadata_port,lineage,serve_port,telemetry local
+  class failure_port failure
