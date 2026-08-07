@@ -1,0 +1,16 @@
+flowchart LR
+    N0["Envíos"]
+    N1["S3"]
+    N2["SageMaker Pipeline"]
+    N3["Registry"]
+    N4["Endpoint"]
+    N5["Explicaciones"]
+    N6["Model Monitor"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
+    classDef title fill:#0f172a,color:#f8fafc,stroke:#38bdf8
+    class N0 title

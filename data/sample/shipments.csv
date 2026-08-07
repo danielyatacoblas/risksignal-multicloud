@@ -1,0 +1,13 @@
+shipment_id,distance_km,carrier_delay_rate,weather_risk,delayed
+ship-low-1,80,0.05,0.02,0
+ship-low-2,120,0.08,0.04,0
+ship-low-3,200,0.10,0.08,0
+ship-low-4,260,0.12,0.10,0
+ship-low-5,300,0.15,0.12,0
+ship-low-6,350,0.18,0.15,0
+ship-high-1,950,0.75,0.90,1
+ship-high-2,850,0.68,0.80,1
+ship-high-3,780,0.62,0.72,1
+ship-high-4,720,0.58,0.65,1
+ship-high-5,640,0.52,0.55,1
+ship-high-6,560,0.45,0.48,1

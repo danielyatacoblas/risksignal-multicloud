@@ -1,0 +1,47 @@
+{
+  "title": "RiskSignal",
+  "flows": {
+    "portable": [
+      "Histórico de envíos",
+      "Features",
+      "Entrenar",
+      "Calibrar",
+      "Elegir umbral",
+      "Explicar",
+      "Riesgo accionable"
+    ],
+    "local": [
+      "Synthetic fixtures",
+      "Python · RiskSignal",
+      "Contract tests",
+      "Local artifacts"
+    ],
+    "aws": [
+      "Envíos",
+      "S3",
+      "SageMaker Pipeline",
+      "Registry",
+      "Endpoint",
+      "Explicaciones",
+      "Model Monitor"
+    ],
+    "gcp": [
+      "Envíos",
+      "Cloud Storage",
+      "Vertex Pipelines",
+      "Registry",
+      "Endpoint",
+      "Explainable AI",
+      "Monitoring"
+    ],
+    "azure": [
+      "Envíos",
+      "ADLS",
+      "Azure ML Pipeline",
+      "Registry",
+      "Managed endpoint",
+      "Responsible AI",
+      "Monitor"
+    ]
+  }
+}
