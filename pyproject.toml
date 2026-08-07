@@ -7,10 +7,10 @@ name = "risksignal-multicloud"
 version = "0.1.0"
 description = "Riesgo calibrado de retraso logístico"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["fastapi>=0.116,<1", "uvicorn[standard]>=0.35,<1"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.4,<9", "ruff>=0.12,<1"]
+dev = ["pytest>=8.4,<9", "ruff>=0.12,<1", "httpx>=0.28,<1"]
 
 [project.scripts]
 risksignal = "risksignal.__main__:main"
