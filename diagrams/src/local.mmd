@@ -1,10 +1,53 @@
 flowchart LR
-    N0["Synthetic fixtures"]
-    N1["Python · RiskSignal"]
-    N2["Contract tests"]
-    N3["Local artifacts"]
-    N0 --> N1
-    N1 --> N2
-    N2 --> N3
-    classDef title fill:#0f172a,color:#f8fafc,stroke:#38bdf8
-    class N0 title
+  subgraph actors["Actores y fuentes"]
+    direction TB
+    source(["Envíos · clima · carriers<br/>cliente / fixture / generador"])
+  end
+  subgraph ingestion["Ingesta, identidad y secretos"]
+    direction TB
+    api["FastAPI local<br/>Stream/batch · POST /v1/risk<br/>OpenAPI · validation · idempotency"]
+    secrets["Config local<br/>.env.example · no secrets"]
+  end
+  subgraph pipeline["Orquestación y procesamiento"]
+    direction TB
+    broker{{"Broker / scheduler<br/>perfil lite: memoria · full: containers"}}
+    core1["Feature pipeline<br/>ruta · carrier · clima · leakage-safe<br/>contrato portable"]
+    core2["Train + calibrate<br/>probabilidad · umbral económico<br/>tests + budget/quality gates"]
+    failure>"Fallback / review<br/>OOD · drift · baja confianza<br/>persistente · re-procesable"]
+  end
+  subgraph data["Datos, modelos y gobierno"]
+    direction TB
+    data1[("Feature store<br/>offline/online · freshness<br/>filesystem/Parquet/SQLite")]
+    data2[("Model registry<br/>calibración · explainability<br/>manifest + checksum + lineage")]
+    data3[("Registry / catálogo<br/>versiones + decisiones")]
+  end
+  subgraph serving["Exposición"]
+    direction TB
+    serve["Risk API<br/>score + razones + acción<br/>JSON + CSV/HTML + health"]
+  end
+  subgraph operations["Consumo y operaciones"]
+    direction TB
+    consumer(["Control tower logística<br/>dashboard / decisión"])
+    monitor["Observabilidad local<br/>logs JSON · métricas · run manifest"]
+  end
+  source -->|"HTTP / trigger"| api
+  api -->|"validate / publish"| broker
+  broker -->|"event / batch"| core1
+  core1 -->|"transform / infer"| core2
+  core1 -->|"raw / artifact"| data1
+  core2 -->|"validated"| data2
+  data2 -->|"aggregate / register"| data3
+  data3 -->|"query / model"| serve
+  serve -->|"API / dashboard"| consumer
+  core2 -.->|"inválido / incierto"| failure
+  secrets -.->|"config"| api
+  core1 -.->|"logs + metrics"| monitor
+  serve -.->|"latencia + errores"| monitor
+  classDef implemented fill:#dcfce7,stroke:#15803d,color:#052e16,stroke-width:2px
+  classDef planned fill:#fef3c7,stroke:#b45309,color:#451a03,stroke-width:2px
+  classDef external fill:#f1f5f9,stroke:#475569,color:#0f172a,stroke-width:2px
+  classDef local fill:#dbeafe,stroke:#1d4ed8,color:#172554,stroke-width:2px
+  classDef failure fill:#fee2e2,stroke:#b91c1c,color:#450a0a,stroke-width:2px
+  class source,consumer external
+  class api,secrets,broker,core1,core2,failure,data1,data2,data3,serve,monitor local
+  class failure failure
